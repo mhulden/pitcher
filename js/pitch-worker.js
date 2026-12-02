@@ -11,7 +11,10 @@ let ortLib = null;
 let session = null;
 let detector = 'swiftf0';
 let lookahead = 3;
-let fmin = 46.875, fmax = 2093.75;
+// SwiftF0's output bins span 46.875..2093.75 Hz. YIN can go lower: its 1024-sample
+// window (64 ms) holds lags up to 512 samples = 31.25 Hz, so fmin may go down to 32 Hz (C1).
+const SWIFT_MIN = 46.875, SWIFT_MAX = 2093.75, YIN_MIN = 32;
+let fmin = SWIFT_MIN, fmax = SWIFT_MAX;
 let resampler = null;
 
 // 16 kHz sample store
@@ -114,7 +117,7 @@ function frameStats(win, nFrames) {
 // ---------- YIN ----------
 function yinFrame(x, start, W) {
   const tauMin = Math.max(2, Math.floor(SR / fmax));
-  const tauMax = Math.min(Math.floor(W / 2), Math.ceil(SR / fmin));
+  const tauMax = Math.min(Math.floor(W / 2), Math.ceil(SR / Math.max(fmin, YIN_MIN)));
   const d = new Float32Array(tauMax + 2);
   for (let tau = 1; tau <= tauMax + 1; tau++) {
     let s = 0;
@@ -162,8 +165,8 @@ async function runSwift(win) {
   const audio = new ortLib.Tensor('float32', normalise(win), [1, win.length]);
   const r = await session.run({
     audio,
-    fmin: new ortLib.Tensor('float32', new Float32Array([fmin]), []),
-    fmax: new ortLib.Tensor('float32', new Float32Array([fmax]), []),
+    fmin: new ortLib.Tensor('float32', new Float32Array([Math.max(fmin, SWIFT_MIN)]), []),
+    fmax: new ortLib.Tensor('float32', new Float32Array([Math.min(fmax, SWIFT_MAX)]), []),
   });
   return { hz: r.pitch.data, conf: r.confidence.data };
 }
@@ -253,8 +256,8 @@ async function loadSwiftOnce() {
   // warm-up
   await session.run({
     audio: new ortLib.Tensor('float32', new Float32Array(HOP * 24), [1, HOP * 24]),
-    fmin: new ortLib.Tensor('float32', new Float32Array([fmin]), []),
-    fmax: new ortLib.Tensor('float32', new Float32Array([fmax]), []),
+    fmin: new ortLib.Tensor('float32', new Float32Array([Math.max(fmin, SWIFT_MIN)]), []),
+    fmax: new ortLib.Tensor('float32', new Float32Array([Math.min(fmax, SWIFT_MAX)]), []),
   });
 }
 

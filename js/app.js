@@ -81,7 +81,8 @@ $('moreBtn').addEventListener('click', () => {
 });
 
 function workerConfig() {
-  const [lo, hi] = S.limitRange ? CLEFS[S.clef].fRange : [46.875, 2093.75];   // single-note clef
+  // single-note clef; 32 Hz is YIN's floor (C1), the worker keeps SwiftF0 at its own 46.875 Hz
+  const [lo, hi] = S.limitRange ? CLEFS[S.clef].fRange : [32, 2093.75];
   return { detector: S.detector, lookahead: S.lookahead, fmin: lo, fmax: hi };
 }
 function onSettingsChanged(key) {

@@ -14,14 +14,14 @@ The controls in the header are available in both modes unless noted otherwise:
 
 - **Microphone** selects the input device. The browser must grant microphone access.
 - **Mode** switches between **Single note** (one pitch with cents and tuning feedback) and **Polyphonic** (several notes and chord names).
-- **Clef**, **Key**, and **Names** control how notes are displayed. Pitcher remembers the clef separately for each mode.
+- **Clef**, **Key**, and **Names** control how notes are displayed. Pitcher remembers the clef separately for each mode. Treble 8vb and Bass 8vb show guitar and bass guitar parts as they are written, an octave above where they sound. The readout still names the sounding pitch. For bass, use the YIN detector, since SwiftF0 cannot reach the low E (E1).
 - **Snap** (single-note mode) displays pitches chromatically or rounds them to the selected key.
 - **History** toggles the scrolling history view. Its duration is adjustable in Settings.
 - **Response** (single-note mode) selects voice or instrument tracking presets; changing an individual response control switches to **Custom**.
 
 Open **Settings** for the less frequently changed controls. In single-note mode:
 
-- **Detector** chooses SwiftF0 (neural, default) or YIN (classic fallback).
+- **Detector** chooses SwiftF0 (neural, default) or YIN (classic fallback). SwiftF0 covers G1–C7 (46.875–2093.75 Hz). YIN reaches lower, down to C1 (32 Hz), which covers the low E of a bass guitar.
 - **A4** sets the reference pitch, and **In-tune ±** sets the cents tolerance used by the tuning display.
 - **Confidence** rejects uncertain neural detections; **Min level** rejects quiet input.
 - **Lookahead** trades latency for steadier detection. Each frame is 16 ms.

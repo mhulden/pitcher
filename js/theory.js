@@ -109,8 +109,11 @@ export const CLEFS = {
   treble:    { bottomStep: 2 + 7 * 4, glyph: '', glyphP: 2, keyShift: 0, range: [55, 86], fRange: [150, 1400] },
   treble8vb: { bottomStep: 2 + 7 * 3, glyph: '', glyphP: 2, keyShift: 0, range: [38, 77], fRange: [70, 1000] },  // guitar: E2 (40) .. E5 (76)
   bass:      { bottomStep: 4 + 7 * 2, glyph: '', glyphP: 6, keyShift: -2, range: [36, 66], fRange: [50, 500] },
+  // bass guitar / double bass: written an octave above sounding. Open strings E1 A1 D2 G2
+  // sit on the first ledger line below, the bottom space, the middle line and the top space.
+  bass8vb:   { bottomStep: 4 + 7 * 1, glyph: '', glyphP: 6, keyShift: -2, range: [24, 55], fRange: [32, 400] },
   // grand staff: treble over bass; notes from middle C up go on the treble staff
-  grand:     { staves: ['treble', 'bass'], split: 60, range: [33, 89], fRange: [50, 1400] },
+  grand:     { staves: ['treble', 'bass'], split: 60, range: [33, 89], fRange: [32, 1400] },
 };
 
 /** ids of the single-staff clefs a clef id is drawn with */
