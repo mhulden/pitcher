@@ -14,17 +14,24 @@
     <button id="startBtn" class="primary">Start mic</button>
     <select id="micSel" title="Microphone"><option value="">Default microphone</option></select>
     <label class="file">Audio file… <input id="fileInput" type="file" accept="audio/*"></label>
+    <label title="Single note: SwiftF0 with tuning in cents. Polyphonic: PitchPlease, several notes and chord names (whole semitones only).">Mode
+      <select id="mode">
+        <option value="single">Single note</option>
+        <option value="poly">Polyphonic</option>
+      </select>
+    </label>
     <label>Clef
       <select id="clef">
         <option value="treble">Treble (G)</option>
         <option value="treble8vb">Treble 8vb (tenor G)</option>
         <option value="bass">Bass (F)</option>
+        <option value="grand">Grand staff (G + F)</option>
       </select>
     </label>
     <label>Key
       <select id="key"></select>
     </label>
-    <label>Snap
+    <label class="mono-only">Snap
       <select id="snap">
         <option value="chromatic">Chromatic</option>
         <option value="key">To key</option>
@@ -37,7 +44,7 @@
       </select>
     </label>
     <label title="Show the scrolling pitch history above the staff"><input id="showHist" type="checkbox"> History</label>
-    <label>Response
+    <label class="mono-only">Response
       <select id="response">
         <option value="voice">Voice</option>
         <option value="instrument">Instrument</option>
@@ -49,31 +56,38 @@
 </header>
 
 <section id="settings" hidden>
-  <label>Detector
+  <label class="mono-only">Detector
     <select id="detector">
       <option value="swiftf0">SwiftF0 (neural, ONNX)</option>
       <option value="yin">YIN (classic, fallback)</option>
     </select>
   </label>
-  <label>A4 = <input id="a4" type="number" min="400" max="480" step="0.5" value="440"> Hz</label>
-  <label>In-tune ± <input id="tol" type="number" min="1" max="50" step="1" value="20"> ¢</label>
-  <label>Confidence ≥ <input id="conf" type="range" min="0.1" max="0.95" step="0.05" value="0.5"> <output id="confOut">0.50</output></label>
-  <label>Min level <input id="minDb" type="range" min="-80" max="-20" step="1" value="-60"> <output id="minDbOut">-60 dB</output></label>
-  <label title="Frames of future audio the model sees before reporting a frame (16 ms each). More = steadier, but more delay.">Lookahead <input id="lookahead" type="range" min="0" max="10" step="1" value="3"> <output id="lookOut">48 ms</output></label>
-  <label title="Average the pitch over this long. Longer than one vibrato cycle (≈180 ms) centres the vibrato.">Averaging <input id="windowMs" type="range" min="0" max="1000" step="10"> <output id="windowMsOut"></output></label>
-  <label title="How far past the halfway point the pitch must go before the shown note changes">Note hysteresis <input id="hysteresisCents" type="range" min="0" max="50" step="1"> <output id="hysteresisCentsOut"></output></label>
-  <label title="How smoothly the cents ball and readout move (time constant)">Ball glide <input id="glideMs" type="range" min="0" max="500" step="10"> <output id="glideMsOut"></output></label>
-  <label title="A different note must hold this long before it is shown (hides passing notes in slides)">Min note <input id="minNoteMs" type="range" min="0" max="300" step="10"> <output id="minNoteMsOut"></output></label>
-  <label title="A sustained jump bigger than this starts a new note immediately (restarts the averaging)">New-note jump <input id="onsetCents" type="range" min="50" max="300" step="10"> <output id="onsetCentsOut"></output></label>
+  <label class="mono-only">A4 = <input id="a4" type="number" min="400" max="480" step="0.5" value="440"> Hz</label>
+  <label class="mono-only">In-tune ± <input id="tol" type="number" min="1" max="50" step="1" value="20"> ¢</label>
+  <label class="mono-only">Confidence ≥ <input id="conf" type="range" min="0.1" max="0.95" step="0.05" value="0.5"> <output id="confOut">0.50</output></label>
+  <label class="mono-only">Min level <input id="minDb" type="range" min="-80" max="-20" step="1" value="-60"> <output id="minDbOut">-60 dB</output></label>
+  <label class="mono-only" title="Frames of future audio the model sees before reporting a frame (16 ms each). More = steadier, but more delay.">Lookahead <input id="lookahead" type="range" min="0" max="10" step="1" value="3"> <output id="lookOut">48 ms</output></label>
+  <label class="mono-only" title="Average the pitch over this long. Longer than one vibrato cycle (≈180 ms) centres the vibrato.">Averaging <input id="windowMs" type="range" min="0" max="1000" step="10"> <output id="windowMsOut"></output></label>
+  <label class="mono-only" title="How far past the halfway point the pitch must go before the shown note changes">Note hysteresis <input id="hysteresisCents" type="range" min="0" max="50" step="1"> <output id="hysteresisCentsOut"></output></label>
+  <label class="mono-only" title="How smoothly the cents ball and readout move (time constant)">Ball glide <input id="glideMs" type="range" min="0" max="500" step="10"> <output id="glideMsOut"></output></label>
+  <label class="mono-only" title="A different note must hold this long before it is shown (hides passing notes in slides)">Min note <input id="minNoteMs" type="range" min="0" max="300" step="10"> <output id="minNoteMsOut"></output></label>
+  <label class="mono-only" title="A sustained jump bigger than this starts a new note immediately (restarts the averaging)">New-note jump <input id="onsetCents" type="range" min="50" max="300" step="10"> <output id="onsetCentsOut"></output></label>
   <label>History <input id="histSec" type="range" min="3" max="30" step="1" value="8"> <output id="histOut">8 s</output></label>
-  <label>History line
+  <label class="mono-only">History line
     <select id="histMode">
       <option value="both">Raw + averaged</option>
       <option value="avg">Averaged</option>
       <option value="raw">Raw</option>
     </select>
   </label>
-  <label><input id="limitRange" type="checkbox"> Limit detection to clef range</label>
+  <label class="mono-only"><input id="limitRange" type="checkbox"> Limit detection to clef range</label>
+  <label class="poly-only" title="PitchPlease model. Piano: best for piano and guitar. Voice: close to piano, better with singing. Fast: lightest on the CPU.">Detector
+    <select id="polyModel"></select>
+  </label>
+  <label class="poly-only" title="A key turns on when the model's probability rises above this">Note on <input id="polyOn" type="range" min="0.2" max="0.95" step="0.01"> <output id="polyOnOut"></output></label>
+  <label class="poly-only" title="…and stays on until the probability falls below this">Note off <input id="polyOff" type="range" min="0.05" max="0.9" step="0.01"> <output id="polyOffOut"></output></label>
+  <label class="poly-only" title="A note must be on this long before it is shown (hides short blips)">Min note <input id="polyMinMs" type="range" min="0" max="200" step="5"> <output id="polyMinMsOut"></output></label>
+  <label class="poly-only" title="A note stays shown this long after it turns off (bridges short dropouts)">Release hold <input id="polyHoldMs" type="range" min="0" max="400" step="10"> <output id="polyHoldMsOut"></output></label>
 </section>
 
 <main>

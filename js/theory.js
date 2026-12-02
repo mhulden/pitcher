@@ -109,7 +109,12 @@ export const CLEFS = {
   treble:    { bottomStep: 2 + 7 * 4, glyph: '', glyphP: 2, keyShift: 0, range: [55, 86], fRange: [150, 1400] },
   treble8vb: { bottomStep: 2 + 7 * 3, glyph: '', glyphP: 2, keyShift: 0, range: [38, 77], fRange: [70, 1000] },  // guitar: E2 (40) .. E5 (76)
   bass:      { bottomStep: 4 + 7 * 2, glyph: '', glyphP: 6, keyShift: -2, range: [36, 66], fRange: [50, 500] },
+  // grand staff: treble over bass; notes from middle C up go on the treble staff
+  grand:     { staves: ['treble', 'bass'], split: 60, range: [33, 89], fRange: [50, 1400] },
 };
+
+/** ids of the single-staff clefs a clef id is drawn with */
+export const stavesOf = (clef) => CLEFS[clef].staves || [clef];
 
 // staff positions (0 = bottom line, step of 1 = line/space) of key signature accidentals, treble
 export const SHARP_POS = [8, 5, 9, 6, 3, 7, 4];
@@ -117,6 +122,7 @@ export const FLAT_POS = [4, 7, 3, 6, 2, 5, 1];
 
 /** midi numbers sitting on the five staff lines of a clef */
 export function staffLineMidis(clef) {
+  if (CLEFS[clef].staves) return CLEFS[clef].staves.flatMap(staffLineMidis);
   const c = CLEFS[clef];
   const out = [];
   for (let i = 0; i < 5; i++) {

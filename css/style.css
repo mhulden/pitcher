@@ -26,6 +26,8 @@ select, input[type=number], button, .file {
 }
 input[type=number] { width: 4.5rem; }
 #micSel { max-width: 14rem; }
+/* each mode shows only the controls it uses */
+body.poly .mono-only, body:not(.poly) .poly-only { display: none; }
 output { min-width: 3.2rem; color: var(--fg); font-variant-numeric: tabular-nums; }
 button { cursor: pointer; }
 button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }

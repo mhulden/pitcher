@@ -1,0 +1,5 @@
+PitchPlease 3.1.0 — polyphonic pitch detection (engine/ and models/ only)
+Source: https://github.com/markusstrasser/pitchplease (commit 790096a, 2026-10-15)
+License: MIT (as declared in package.json; the repository has no separate LICENSE file)
+Pitcher uses the engine modules directly (js/poly.js) so the detector runs inside
+Pitcher's own AudioContext, with its microphone picker and audio-file input.
