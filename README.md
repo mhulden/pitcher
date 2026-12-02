@@ -61,7 +61,7 @@ Frames are 16 ms. SwiftF0 looks ahead by the "Lookahead" setting (default 3 fram
 
 ## Polyphonic mode
 
-Mode → Polyphonic swaps SwiftF0 for PitchPlease, which reports the 88 piano keys every 11.6 ms with about 23 ms lookahead. It shows several notes at once on a grand staff (the clef is remembered separately for each mode), a piano-roll history, and the chord name when the notes match one. The model gives whole semitones only, so this mode has no cents readout or tuning colours.
+Mode → Polyphonic swaps SwiftF0 for PitchPlease, which reports the 88 piano keys every 11.6 ms with about 23 ms lookahead. It shows several notes at once on a grand staff (the clef is remembered separately for each mode), a piano-roll history, and the chord name when the notes match one. Chord names come from PitchPlease's chord table, with the bass note tried as the root first: E–A♯–C♯–G is Edim7 and A–C–E–G is Am7. Inversions that only fit another root, such as C major over E, are named from that root (C). The model gives whole semitones only, so this mode has no cents readout or tuning colours.
 
 Settings → Polyphonic:
 

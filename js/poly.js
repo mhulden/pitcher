@@ -9,7 +9,21 @@ import { MODELS, getModel, loadModel } from '../vendor/pitchplease/engine/models
 import { resolveKernel } from '../vendor/pitchplease/engine/kernel-load.js';
 import { matchChord } from '../vendor/pitchplease/engine/music.js';
 
-export { matchChord };
+/**
+ * Chord name for the sounding notes (midi numbers), or null. Uses PitchPlease's chord
+ * table, but tries the bass note as the root first: its matchChord tries roots in
+ * pitch-class order from C, which names E-A#-C#-G "C#dim7" and A-C-E-G "C6". Moving the
+ * bass to pitch class 0 makes it the first root tried (then the notes above it, in
+ * order); the result is moved back. -> {rootPc, name, abbrev}
+ */
+export function chordName(midis) {
+  if (!midis.length) return null;
+  const bass = Math.min(...midis) % 12;
+  const pcs = [...new Set(midis.map((m) => (m % 12 - bass + 12) % 12))].sort((a, b) => a - b);
+  if (pcs.length < 3) return null;
+  const c = matchChord(pcs);
+  return c && { rootPc: (c.rootPc + bass) % 12, name: c.name, abbrev: c.abbrev };
+}
 export const POLY_MODELS = MODELS.filter((m) => m.threshold);   // fast, piano, voice (not 'fft')
 export const modelThreshold = (id) => getModel(id).threshold;
 

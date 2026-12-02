@@ -1,7 +1,7 @@
 import { tuningColor } from './colors.js';
 import { Tracker, PRESETS, rollingMean } from './tracker.js';
 import { KEYS, CLEFS, SHARP_POS, FLAT_POS, keyAlters, hzToMidi, snap, inKey, pitchName, stepOf, spellMidi, staffLineMidis, stavesOf } from './theory.js';
-import { POLY_MODELS, modelThreshold, preloadPoly, createPolyNode, stopPolyNode, PolyDecoder, matchChord } from './poly.js';
+import { POLY_MODELS, modelThreshold, preloadPoly, createPolyNode, stopPolyNode, PolyDecoder, chordName } from './poly.js';
 
 const FRAME_SEC = 256 / 16000;
 const $ = (id) => document.getElementById(id);
@@ -716,8 +716,7 @@ function frame() {
     if (notes.length) { polyHeld = notes; polyHeldAt = performance.now(); }
     else if (polyHeld && performance.now() - polyHeldAt < 1500) { notes = polyHeld; color = COLORS.idle; }
     const spelled = notes.map((n) => spellMidi(n.midi, S.key));
-    const pcs = [...new Set(notes.map((n) => n.midi % 12))].sort((a, b) => a - b);
-    const chord = pcs.length >= 3 ? matchChord(pcs) : null;
+    const chord = chordName(notes.map((n) => n.midi));
     const geo = drawStaff(sx, sy, sw, sh, clefId(), spelled.map((note) => ({ note, color })), { arrows: 'short' });
     if (notes.length) drawPolyReadout(geo, spelled, chord, color);
   } else {
